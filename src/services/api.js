@@ -35,3 +35,17 @@ export async function getAdminProducts() {
 
   return res.json();
 }
+
+export async function createPaymentIntent(amount, productId) {
+   console.log("API SEND →", amount, productId);
+  const res = await fetch(`${API}/create-payment-intent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ 
+      amount,
+      product_id: productId }),
+  });
+
+  if (!res.ok) throw new Error('PaymentIntent request failed');
+  return res.json();
+}
